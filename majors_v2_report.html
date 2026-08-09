@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Majors Hunter v2 — بهبود یافته</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg:#0b0f14; --p:#141b24; --p2:#1b2430; --line:#2c3a4d; --t:#e8eef5; --m:#8fa3b8; --g:#3ddc97; --r:#ff6b6b; --a:#7eb6ff; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Vazirmatn,sans-serif;background:var(--bg);color:var(--t);line-height:1.7;padding:28px 16px 64px}
+  .w{max-width:980px;margin:0 auto}
+  .hero{background:linear-gradient(160deg,var(--p2),var(--p));border:1px solid var(--line);padding:28px 22px;margin-bottom:14px}
+  h1{font-size:1.7rem;font-weight:800;margin:8px 0}
+  .m{color:var(--m)}.mono{font-family:"IBM Plex Mono",monospace}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;color:var(--a);font-size:12px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+  .kpi{background:var(--p);border:1px solid var(--line);padding:14px}
+  .kpi .l{font-size:12px;color:var(--m)}.kpi .v{font-family:"IBM Plex Mono",monospace;font-size:1.35rem;font-weight:600;margin-top:4px}
+  .pos{color:var(--g)}.neg{color:var(--r)}
+  section{background:var(--p);border:1px solid var(--line);padding:20px;margin-bottom:12px}
+  h2{font-size:1.1rem;margin-bottom:8px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{border-bottom:1px solid var(--line);padding:8px;text-align:right}
+  th{color:var(--m);font-weight:500;font-size:11px}
+  tr.ok{background:rgba(61,220,151,.1)} tr.bad{background:rgba(255,107,107,.1)}
+  .box{background:var(--p2);border:1px solid var(--line);padding:12px;margin-top:10px}
+  ul{padding-right:18px;color:var(--m)} li{margin:4px 0} li b{color:var(--t)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:800px){.kpis,.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header class="hero">
+    <div class="eyebrow">MAJORS HUNTER v2 · TUNED</div>
+    <h1>نسخهٔ بهبودیافتهٔ Majors</h1>
+    <p class="m">BTC · ETH · SOL · SUI · AAVE — تمرکز روی قفل سود هفتگی و محدود کردن overtrade، نه سخت‌گیری بیش از حد روی سیگنال.</p>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><div class="l">OOS تصادفی ≥۱٪</div><div class="v pos">5 / 6</div></div>
+    <div class="kpi"><div class="l">OOS میانگین/هفته</div><div class="v pos">+1.93%</div></div>
+    <div class="kpi"><div class="l">۶ هفته اخیر ≥۱٪</div><div class="v pos">5 / 6</div></div>
+    <div class="kpi"><div class="l">۶ هفته اخیر جمع</div><div class="v pos">+12.38%</div></div>
+  </div>
+
+  <section>
+    <h2>قبل / بعد</h2>
+    <div class="grid">
+      <div class="box">
+        <b>Baseline Majors</b>
+        <ul>
+          <li>اخیر ≥۱٪: <b>۴/۶</b> · جمع +۱۲.۳٪</li>
+          <li>OOS ≥۱٪: <b>۲/۶</b> · میانگین −۰.۱۷٪</li>
+        </ul>
+      </div>
+      <div class="box">
+        <b>Majors Hunter v2</b>
+        <ul>
+          <li>اخیر ≥۱٪: <b class="pos">۵/۶</b> · جمع +۱۲.۴٪ · DD ۳.۷٪</li>
+          <li>OOS ≥۱٪: <b class="pos">۵/۶</b> · میانگین <b class="pos">+۱.۹۳٪</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>قوانین v2</h2>
+    <div class="box">
+      <ul>
+        <li>ورود: همان A+ score ≥۷ (VWAP reclaim + 1H/15m + …)</li>
+        <li>ریسک هر ترید: <b>۱.۲٪</b></li>
+        <li>TP: <b>۲.۵R</b> · SL بر اساس ATR</li>
+        <li>در هر timestamp فقط <b>بهترین سیگنال</b> (best_only)</li>
+        <li>حداکثر <b>۳ ترید/روز</b> و <b>۸ ترید/هفته</b></li>
+        <li>قفل سود هفتگی: <b>+۱.۵٪</b> → توقف شکار تا دوشنبه بعد</li>
+        <li>توقف ضرر هفتگی: <b>−۲.۵٪</b></li>
+        <li>سقف ضرر روزانه: <b>۲.۵R</b></li>
+        <li>نکته: score=۸ و فیلترهای خیلی سخت edge را کشتند — عمداً نگه داشته نشد</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>۶ هفته اخیر</h2>
+    <table>
+      <thead><tr><th>هفته</th><th>بازده</th><th>ترید</th><th>≥۱٪</th></tr></thead>
+      <tbody>
+        <tr class="ok"><td class="mono">2026-06-22</td><td class="mono pos">+2.74%</td><td>3</td><td>✓</td></tr>
+        <tr class="ok"><td class="mono">2026-06-29</td><td class="mono pos">+2.67%</td><td>1</td><td>✓</td></tr>
+        <tr class="ok"><td class="mono">2026-07-06</td><td class="mono pos">+2.54%</td><td>1</td><td>✓</td></tr>
+        <tr class="ok"><td class="mono">2026-07-13</td><td class="mono pos">+2.53%</td><td>1</td><td>✓</td></tr>
+        <tr class="ok"><td class="mono">2026-07-20</td><td class="mono pos">+2.80%</td><td>3</td><td>✓</td></tr>
+        <tr class="bad"><td class="mono">2026-07-27</td><td class="mono neg">−3.74%</td><td>2</td><td>✗</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>۶ هفته رندوم OOS</h2>
+    <table>
+      <thead><tr><th>هفته</th><th>بازده</th><th>≥۱٪</th></tr></thead>
+      <tbody>
+        <tr class="ok"><td class="mono">2025-01-13</td><td class="mono pos">+2.67%</td><td>✓</td></tr>
+        <tr class="bad"><td class="mono">2025-02-10</td><td class="mono neg">−0.56%</td><td>✗</td></tr>
+        <tr class="ok"><td class="mono">2025-06-23</td><td class="mono pos">+2.66%</td><td>✓</td></tr>
+        <tr class="ok"><td class="mono">2026-01-26</td><td class="mono pos">+1.53%</td><td>✓</td></tr>
+        <tr class="ok"><td class="mono">2026-04-20</td><td class="mono pos">+2.63%</td><td>✓</td></tr>
+        <tr class="ok"><td class="mono">2026-06-29</td><td class="mono pos">+2.67%</td><td>✓</td></tr>
+      </tbody>
+    </table>
+    <p class="m" style="margin-top:10px">برای هدف ۱–۲٪ هفتگی این نسخه نزدیک‌ترین چیزی است که تا الان در تست‌ها دیدیم — هنوز گارانتی هر هفته نیست.</p>
+  </section>
+</div>
+</body>
+</html>

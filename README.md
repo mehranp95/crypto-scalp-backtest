@@ -23,7 +23,9 @@ Trend-filtered VWAP pullback scalping for crypto perpetuals (leverage ≤10x).
 | Mode | Script | Report |
 |------|--------|--------|
 | Session VWAP scalp | `scalp_backtest.py` | `report.html` |
-| **A+ Sniper Hunter** (preferred) | `sniper_hunter.py` | `sniper_report.html` |
+| A+ Sniper Hunter (Core3) | `sniper_hunter.py` | `sniper_report.html` |
+| 6-week ≥3%/week research | `week6_target_research.py`, `target3_*.py` | `target3_report.html` |
+| **Majors Hunter v2** (preferred for 1–2%/wk) | `majors_hunter_v2.py` | `majors_v2_report.html` |
 
 Sniper waits for ≥7/8 confluence (1H+15m+5m, VWAP reclaim, volume, candle, RSI, vol regime), risks **0.5%**/trade, targets **2.2R**.
 

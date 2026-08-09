@@ -1,0 +1,181 @@
+{
+  "mode": "proven_sniper_14coins_6w_risk1pct",
+  "total_ret_pct": -10.03,
+  "end_equity": 899.74,
+  "max_dd_pct": 25.37,
+  "trades": 169,
+  "hits_3pct": 1,
+  "weeks": [
+    {
+      "week": "2026-06-22",
+      "ret_pct": -0.05,
+      "pnl": -0.51,
+      "trades": 11,
+      "hit_3": false,
+      "equity_end": 999.49
+    },
+    {
+      "week": "2026-06-29",
+      "ret_pct": 12.91,
+      "pnl": 129.01,
+      "trades": 16,
+      "hit_3": true,
+      "equity_end": 1128.5
+    },
+    {
+      "week": "2026-07-06",
+      "ret_pct": -4.38,
+      "pnl": -49.44,
+      "trades": 26,
+      "hit_3": false,
+      "equity_end": 1079.06
+    },
+    {
+      "week": "2026-07-13",
+      "ret_pct": 0.04,
+      "pnl": 0.46,
+      "trades": 33,
+      "hit_3": false,
+      "equity_end": 1079.53
+    },
+    {
+      "week": "2026-07-20",
+      "ret_pct": 2.46,
+      "pnl": 26.51,
+      "trades": 22,
+      "hit_3": false,
+      "equity_end": 1106.03
+    },
+    {
+      "week": "2026-07-27",
+      "ret_pct": -8.08,
+      "pnl": -89.35,
+      "trades": 36,
+      "hit_3": false,
+      "equity_end": 1016.69
+    }
+  ],
+  "sample": [],
+  "best_trades": [
+    {
+      "week": "2026-07-06",
+      "pnl": 22.18,
+      "symbol": "AAVEUSDT",
+      "side": "short",
+      "entry": 91.970802,
+      "stop": 92.246714,
+      "take": 91.363795,
+      "reason": "tp",
+      "score": 7,
+      "entry_time": "2026-07-07 18:50:00+00:00"
+    },
+    {
+      "week": "2026-07-06",
+      "pnl": 22.15,
+      "symbol": "SUIUSDT",
+      "side": "long",
+      "entry": 0.745074,
+      "stop": 0.743496,
+      "take": 0.748547,
+      "reason": "tp",
+      "score": 7,
+      "entry_time": "2026-07-11 17:20:00+00:00"
+    },
+    {
+      "week": "2026-07-06",
+      "pnl": 22.02,
+      "symbol": "SUIUSDT",
+      "side": "short",
+      "entry": 0.736826,
+      "stop": 0.739037,
+      "take": 0.731963,
+      "reason": "tp",
+      "score": 7,
+      "entry_time": "2026-07-07 13:50:00+00:00"
+    },
+    {
+      "week": "2026-07-13",
+      "pnl": 21.98,
+      "symbol": "DOTUSDT",
+      "side": "short",
+      "entry": 0.853915,
+      "stop": 0.856383,
+      "take": 0.848485,
+      "reason": "tp",
+      "score": 7,
+      "entry_time": "2026-07-15 19:05:00+00:00"
+    },
+    {
+      "week": "2026-07-06",
+      "pnl": 21.96,
+      "symbol": "NEARUSDT",
+      "side": "long",
+      "entry": 1.924192,
+      "stop": 1.91842,
+      "take": 1.936892,
+      "reason": "tp",
+      "score": 7,
+      "entry_time": "2026-07-09 17:35:00+00:00"
+    },
+    {
+      "week": "2026-07-06",
+      "pnl": 21.94,
+      "symbol": "DOTUSDT",
+      "side": "short",
+      "entry": 0.829917,
+      "stop": 0.831828,
+      "take": 0.825714,
+      "reason": "tp",
+      "score": 7,
+      "entry_time": "2026-07-09 12:40:00+00:00"
+    },
+    {
+      "week": "2026-07-06",
+      "pnl": 21.78,
+      "symbol": "DOTUSDT",
+      "side": "short",
+      "entry": 0.860914,
+      "stop": 0.863497,
+      "take": 0.855232,
+      "reason": "tp",
+      "score": 7,
+      "entry_time": "2026-07-07 13:50:00+00:00"
+    },
+    {
+      "week": "2026-07-13",
+      "pnl": 21.75,
+      "symbol": "SUIUSDT",
+      "side": "long",
+      "entry": 0.758976,
+      "stop": 0.757381,
+      "take": 0.762484,
+      "reason": "tp",
+      "score": 7,
+      "entry_time": "2026-07-15 12:45:00+00:00"
+    },
+    {
+      "week": "2026-07-06",
+      "pnl": 21.6,
+      "symbol": "AAVEUSDT",
+      "side": "long",
+      "entry": 98.759875,
+      "stop": 98.50012,
+      "take": 99.331335,
+      "reason": "tp",
+      "score": 7,
+      "entry_time": "2026-07-12 13:00:00+00:00"
+    },
+    {
+      "week": "2026-06-29",
+      "pnl": 21.4,
+      "symbol": "AAVEUSDT",
+      "side": "long",
+      "entry": 88.418841,
+      "stop": 88.153584,
+      "take": 89.002405,
+      "reason": "tp",
+      "score": 8,
+      "entry_time": "2026-07-04 14:25:00+00:00"
+    }
+  ]
+}

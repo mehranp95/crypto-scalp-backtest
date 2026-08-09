@@ -1,0 +1,414 @@
+{
+  "name": "Majors Hunter v2",
+  "universe": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "SUIUSDT",
+    "AAVEUSDT"
+  ],
+  "cfg": {
+    "score_min": 7,
+    "risk": 0.012,
+    "rr": 2.5,
+    "vol_mult": 1.5,
+    "max_concurrent": 2,
+    "trail": false,
+    "be_at_r": 0.8,
+    "weekly_lock": 0.015,
+    "weekly_halt": 0.025,
+    "daily_halt_r": 2.5,
+    "max_per_day": 3,
+    "max_per_week": 8,
+    "anti_corr": false,
+    "btc_gate": false,
+    "exclude": [],
+    "best_only": true
+  },
+  "baseline": {
+    "cfg": {
+      "score_min": 7,
+      "risk": 0.008,
+      "rr": 2.2,
+      "vol_mult": 1.5,
+      "max_concurrent": 2,
+      "weekly_halt": 0.04,
+      "daily_halt_r": 3.0
+    },
+    "recent_weeks": [
+      {
+        "week": "2026-06-22",
+        "ret": 0.23,
+        "n": 4,
+        "hit1": false,
+        "hit2": false,
+        "equity_end": 1002.28
+      },
+      {
+        "week": "2026-06-29",
+        "ret": 1.94,
+        "n": 3,
+        "hit1": true,
+        "hit2": false,
+        "equity_end": 1021.71
+      },
+      {
+        "week": "2026-07-06",
+        "ret": 3.54,
+        "n": 6,
+        "hit1": true,
+        "hit2": true,
+        "equity_end": 1057.86
+      },
+      {
+        "week": "2026-07-13",
+        "ret": 3.85,
+        "n": 5,
+        "hit1": true,
+        "hit2": true,
+        "equity_end": 1098.63
+      },
+      {
+        "week": "2026-07-20",
+        "ret": 2.76,
+        "n": 4,
+        "hit1": true,
+        "hit2": true,
+        "equity_end": 1129.0
+      },
+      {
+        "week": "2026-07-27",
+        "ret": -0.88,
+        "n": 7,
+        "hit1": false,
+        "hit2": false,
+        "equity_end": 1119.08
+      }
+    ],
+    "recent_ret": 12.33,
+    "recent_dd": 2.64,
+    "recent_hit1": 4,
+    "oos_weeks": [
+      {
+        "week": "2025-01-13",
+        "ret": 0.08,
+        "n": 7,
+        "hit1": false,
+        "hit2": false,
+        "pos": true
+      },
+      {
+        "week": "2025-02-10",
+        "ret": -1.68,
+        "n": 4,
+        "hit1": false,
+        "hit2": false,
+        "pos": false
+      },
+      {
+        "week": "2025-06-23",
+        "ret": -2.28,
+        "n": 13,
+        "hit1": false,
+        "hit2": false,
+        "pos": false
+      },
+      {
+        "week": "2026-01-26",
+        "ret": 1.59,
+        "n": 8,
+        "hit1": true,
+        "hit2": false,
+        "pos": true
+      },
+      {
+        "week": "2026-04-20",
+        "ret": -0.65,
+        "n": 3,
+        "hit1": false,
+        "hit2": false,
+        "pos": false
+      },
+      {
+        "week": "2026-06-29",
+        "ret": 1.94,
+        "n": 3,
+        "hit1": true,
+        "hit2": false,
+        "pos": true
+      }
+    ],
+    "oos_avg": -0.17,
+    "oos_hit1": 2
+  },
+  "improved": {
+    "cfg": {
+      "score_min": 7,
+      "risk": 0.012,
+      "rr": 2.5,
+      "vol_mult": 1.5,
+      "max_concurrent": 2,
+      "trail": false,
+      "be_at_r": 0.8,
+      "weekly_lock": 0.015,
+      "weekly_halt": 0.025,
+      "daily_halt_r": 2.5,
+      "max_per_day": 3,
+      "max_per_week": 8,
+      "anti_corr": false,
+      "btc_gate": false,
+      "exclude": [],
+      "best_only": true
+    },
+    "recent_weeks": [
+      {
+        "week": "2026-06-22",
+        "ret": 2.74,
+        "n": 3,
+        "hit1": true,
+        "hit2": true,
+        "equity_end": 1027.43
+      },
+      {
+        "week": "2026-06-29",
+        "ret": 2.67,
+        "n": 1,
+        "hit1": true,
+        "hit2": true,
+        "equity_end": 1054.84
+      },
+      {
+        "week": "2026-07-06",
+        "ret": 2.54,
+        "n": 1,
+        "hit1": true,
+        "hit2": true,
+        "equity_end": 1081.64
+      },
+      {
+        "week": "2026-07-13",
+        "ret": 2.53,
+        "n": 1,
+        "hit1": true,
+        "hit2": true,
+        "equity_end": 1108.98
+      },
+      {
+        "week": "2026-07-20",
+        "ret": 2.8,
+        "n": 3,
+        "hit1": true,
+        "hit2": true,
+        "equity_end": 1139.99
+      },
+      {
+        "week": "2026-07-27",
+        "ret": -3.74,
+        "n": 2,
+        "hit1": false,
+        "hit2": false,
+        "equity_end": 1097.41
+      }
+    ],
+    "recent_ret": 12.38,
+    "recent_dd": 3.74,
+    "recent_hit1": 5,
+    "recent_hit2": 5,
+    "recent_trades": 12,
+    "oos_weeks": [
+      {
+        "week": "2025-01-13",
+        "ret": 2.67,
+        "n": 1,
+        "hit1": true,
+        "hit2": true,
+        "pos": true
+      },
+      {
+        "week": "2025-02-10",
+        "ret": -0.56,
+        "n": 3,
+        "hit1": false,
+        "hit2": false,
+        "pos": false
+      },
+      {
+        "week": "2025-06-23",
+        "ret": 2.66,
+        "n": 1,
+        "hit1": true,
+        "hit2": true,
+        "pos": true
+      },
+      {
+        "week": "2026-01-26",
+        "ret": 1.53,
+        "n": 4,
+        "hit1": true,
+        "hit2": false,
+        "pos": true
+      },
+      {
+        "week": "2026-04-20",
+        "ret": 2.63,
+        "n": 1,
+        "hit1": true,
+        "hit2": true,
+        "pos": true
+      },
+      {
+        "week": "2026-06-29",
+        "ret": 2.67,
+        "n": 1,
+        "hit1": true,
+        "hit2": true,
+        "pos": true
+      }
+    ],
+    "oos_avg": 1.93,
+    "oos_hit1": 5,
+    "oos_pos": 5,
+    "oos_worst": -0.56
+  },
+  "top5": [
+    {
+      "fitness": 130.914,
+      "oos_hit1": 5,
+      "oos_avg": 1.93,
+      "recent_hit1": 5,
+      "recent_ret": 12.38,
+      "recent_dd": 3.74,
+      "cfg": {
+        "score_min": 7,
+        "risk": 0.012,
+        "rr": 2.5,
+        "vol_mult": 1.5,
+        "max_concurrent": 2,
+        "trail": false,
+        "be_at_r": 0.8,
+        "weekly_lock": 0.015,
+        "weekly_halt": 0.025,
+        "daily_halt_r": 2.5,
+        "max_per_day": 3,
+        "max_per_week": 8,
+        "anti_corr": false,
+        "btc_gate": false,
+        "exclude": [],
+        "best_only": true
+      }
+    },
+    {
+      "fitness": 125.716,
+      "oos_hit1": 5,
+      "oos_avg": 2.02,
+      "recent_hit1": 4,
+      "recent_ret": 8.74,
+      "recent_dd": 3.09,
+      "cfg": {
+        "score_min": 7,
+        "risk": 0.01,
+        "rr": 2.5,
+        "vol_mult": 1.5,
+        "max_concurrent": 2,
+        "trail": false,
+        "be_at_r": 0.8,
+        "weekly_lock": 0.02,
+        "weekly_halt": 0.025,
+        "daily_halt_r": 2.5,
+        "max_per_day": null,
+        "max_per_week": null,
+        "anti_corr": false,
+        "btc_gate": true,
+        "exclude": [],
+        "best_only": true
+      }
+    },
+    {
+      "fitness": 125.523,
+      "oos_hit1": 5,
+      "oos_avg": 1.37,
+      "recent_hit1": 5,
+      "recent_ret": 8.3,
+      "recent_dd": 3.59,
+      "cfg": {
+        "score_min": 7,
+        "risk": 0.011,
+        "rr": 2.2,
+        "vol_mult": 1.5,
+        "max_concurrent": 2,
+        "trail": false,
+        "be_at_r": 0.8,
+        "weekly_lock": 0.015,
+        "weekly_halt": 0.025,
+        "daily_halt_r": 2.5,
+        "max_per_day": null,
+        "max_per_week": null,
+        "anti_corr": false,
+        "btc_gate": false,
+        "exclude": [],
+        "best_only": true
+      }
+    },
+    {
+      "fitness": 125.134,
+      "oos_hit1": 5,
+      "oos_avg": 2.02,
+      "recent_hit1": 4,
+      "recent_ret": 7.05,
+      "recent_dd": 3.74,
+      "cfg": {
+        "score_min": 7,
+        "risk": 0.012,
+        "rr": 2.2,
+        "vol_mult": 1.5,
+        "max_concurrent": 2,
+        "trail": false,
+        "be_at_r": 0.8,
+        "weekly_lock": 0.018,
+        "weekly_halt": 0.025,
+        "daily_halt_r": 2.5,
+        "max_per_day": 2,
+        "max_per_week": 6,
+        "anti_corr": false,
+        "btc_gate": false,
+        "exclude": [],
+        "best_only": true
+      }
+    },
+    {
+      "fitness": 116.415,
+      "oos_hit1": 5,
+      "oos_avg": 1.32,
+      "recent_hit1": 4,
+      "recent_ret": 8.91,
+      "recent_dd": 3.59,
+      "cfg": {
+        "score_min": 7,
+        "risk": 0.011,
+        "rr": 2.5,
+        "vol_mult": 1.5,
+        "max_concurrent": 2,
+        "trail": false,
+        "be_at_r": 0.8,
+        "weekly_lock": 0.015,
+        "weekly_halt": 0.025,
+        "daily_halt_r": 2.5,
+        "max_per_day": null,
+        "max_per_week": null,
+        "anti_corr": true,
+        "btc_gate": false,
+        "exclude": [],
+        "best_only": true
+      }
+    }
+  ],
+  "changes_from_baseline": [
+    "risk 0.8% \u2192 ~1.2%",
+    "RR 2.2 \u2192 2.5",
+    "weekly profit lock ~1.5%",
+    "weekly halt 2.5%",
+    "max 3 trades/day, 8/week",
+    "best_only: one best signal per timestamp",
+    "keep score\u22657 (strict score8 killed edge)"
+  ]
+}

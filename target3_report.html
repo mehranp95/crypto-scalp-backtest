@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>تحقیق ۶ هفته‌ای — هدف ۳٪ هفتگی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0c10;
+    --panel: #12161e;
+    --panel2: #1a2030;
+    --line: #2c3548;
+    --text: #e8ecf4;
+    --muted: #93a0b8;
+    --good: #3ddc97;
+    --good-dim: rgba(61,220,151,.12);
+    --bad: #ff6b6b;
+    --bad-dim: rgba(255,107,107,.12);
+    --warn: #f0b429;
+    --warn-dim: rgba(240,180,41,.12);
+    --accent: #7eb6ff;
+    --max: 1100px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Vazirmatn", system-ui, sans-serif;
+    background:
+      radial-gradient(900px 500px at 100% 0%, rgba(240,180,41,.08), transparent 50%),
+      radial-gradient(700px 400px at 0% 20%, rgba(126,182,255,.06), transparent 45%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15.5px;
+  }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 28px 18px 80px; }
+  .hero {
+    border: 1px solid var(--line);
+    background: linear-gradient(165deg, var(--panel2), var(--panel));
+    padding: 32px 26px;
+    margin-bottom: 18px;
+  }
+  .eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--warn); letter-spacing: .06em; margin-bottom: 10px; }
+  h1 { font-size: clamp(1.5rem, 3.2vw, 2.2rem); font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+  .lede { color: var(--muted); max-width: 70ch; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chip { border: 1px solid var(--line); background: rgba(0,0,0,.25); padding: 5px 11px; font-size: 12.5px; color: var(--muted); }
+  .chip b { color: var(--text); }
+
+  .banner {
+    border: 1px solid rgba(240,180,41,.45);
+    background: var(--warn-dim);
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+  .banner strong { color: var(--warn); }
+  .banner.bad { border-color: rgba(255,107,107,.45); background: var(--bad-dim); }
+  .banner.bad strong { color: var(--bad); }
+  .banner.ok { border-color: rgba(61,220,151,.45); background: var(--good-dim); }
+  .banner.ok strong { color: var(--good); }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); padding: 14px; }
+  .kpi .l { font-size: 12px; color: var(--muted); }
+  .kpi .v { font-family: "IBM Plex Mono", monospace; font-size: 1.4rem; font-weight: 600; margin-top: 4px; }
+  .pos { color: var(--good); } .neg { color: var(--bad); } .warnc { color: var(--warn); }
+
+  section { background: var(--panel); border: 1px solid var(--line); padding: 22px 20px; margin-bottom: 14px; }
+  h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; display: flex; gap: 10px; align-items: center; }
+  h2 .tag { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--accent); border: 1px solid var(--line); padding: 2px 7px; font-weight: 500; }
+  .intro { color: var(--muted); margin-bottom: 14px; font-size: .95rem; }
+  h3 { font-size: 1rem; margin: 14px 0 8px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .box { background: var(--panel2); border: 1px solid var(--line); padding: 14px; }
+  .box h4 { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--accent); margin-bottom: 8px; font-weight: 500; }
+  .box ul { padding-right: 16px; color: var(--muted); }
+  .box li { margin-bottom: 4px; }
+  .box li b { color: var(--text); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 9px 7px; text-align: right; }
+  th { color: var(--muted); font-weight: 500; font-size: 11px; }
+  tr.hit { background: var(--good-dim); }
+  tr.miss { background: var(--bad-dim); }
+  .badge { display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: 11px; padding: 2px 7px; border: 1px solid var(--line); }
+  .long { color: var(--good); background: var(--good-dim); }
+  .short { color: var(--bad); background: var(--bad-dim); }
+
+  footer { margin-top: 18px; text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.85; }
+  @media (max-width: 860px) {
+    .kpis, .grid2, .grid3 { grid-template-columns: 1fr; }
+    table { display: block; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">RESEARCH MEMO · 6 WEEKS · NO FORCED FIT</div>
+    <h1>هدف ۳٪ سود در هر هفته:<br />نتیجهٔ تحقیق دقیق</h1>
+    <p class="lede">
+      روی ۲۰ کوین نقدشونده، سه خانوادهٔ استراتژی (مومنتوم مقطعی، Donchian 4H، اسکالپ A+)،
+      و چند سطح ریسک تست شد. همهٔ اعداد بعد از کارمزد و slippage هستند.
+      بازه: ۲۸ ژوئن تا ۹ اوت ۲۰۲۶.
+    </p>
+    <div class="chips">
+      <div class="chip"><b>هدف:</b> ≥۳٪ هر هفته × ۶</div>
+      <div class="chip"><b>نتیجه:</b> محقق نشد</div>
+      <div class="chip"><b>بهترین نزدیک:</b> ۳ از ۶ هفته</div>
+      <div class="chip"><b>بهترین پایدار:</b> Core3 +۵.۳٪ / ۶هفته، DD ۱.۸٪</div>
+    </div>
+  </header>
+
+  <div class="banner bad">
+    <strong>حکم صریح:</strong>
+    هیچ استراتژی a priori که تست کردیم نتوانست در هر ۶ هفته متوالی حداقل ۳٪ بدهد.
+    ۳٪ در هفته تقریباً معادل ۱۵۶٪ سالانه مرکب است؛ در ادبیات سیستماتیک کریپتو،
+    میانگین هفتگی استراتژی‌های معتبر اغلب زیر ۱٪ است مگر با ریسک مخرب.
+    اگر کسی ادعا کند «هر هفته قطعی ۳٪»، یا overfit کرده یا ریسک ruin را پنهان کرده.
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="l">وضعیت هدف</div>
+      <div class="v neg">ناموفق</div>
+    </div>
+    <div class="kpi">
+      <div class="l">نزدیک‌ترین (Majors5)</div>
+      <div class="v warnc">3 / 6 هفته</div>
+    </div>
+    <div class="kpi">
+      <div class="l">Core3 پایدار (ریسک ۰.۵٪)</div>
+      <div class="v pos">+5.29%</div>
+    </div>
+    <div class="kpi">
+      <div class="l">Donchian پرترید</div>
+      <div class="v neg">−33%</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>چه چیزهایی را کشتیم تا برسیم اینجا <span class="tag">FAILED PATHS</span></h2>
+    <p class="intro">این بخش مهم‌تر از بخش برنده است — چون جلوی خودکشی حساب را می‌گیرد.</p>
+    <div class="grid2">
+      <div class="box">
+        <h4>Donchian 4H روی ۲۰ کوین</h4>
+        <ul>
+          <li>۲۱۳ ترید · <b class="neg">−۳۳.۵٪</b></li>
+          <li>۰ از ۶ هفته ≥۳٪</li>
+          <li>علت: breakoutهای جعلی + کارمزد</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>اسکالپ شل روی یونیورس بزرگ</h4>
+        <ul>
+          <li>۳۲۲–۵۳۹ ترید · زیان سنگین</li>
+          <li>گاهی یک هفته +۵٪… بعد نابودی</li>
+          <li>علت: overtrade، کورولیشن آلترها</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>۱۴ کوین با sniper سخت</h4>
+        <ul>
+          <li>۱۶۹ ترید · پورتفوی ترکیبی منفی/ضعیف</li>
+          <li>ADA/AVAX/BNB/XRP edge را خوردند</li>
+          <li>گسترش کور یونیورس ≠ سود بیشتر</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>افزایش ریسک برای زور زدن به ۳٪</h4>
+        <ul>
+          <li>ریسک ۱.۵٪ و قفل هفتگی</li>
+          <li>هفته‌های خوب را بزرگ کرد، هفته‌های بد را هم</li>
+          <li>DD تا ~۲۰٪ · هدف ۶/۶ باز هم شکست</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>نتایج هفتگی — نزدیک‌ترین کاندیداها <span class="tag">WEEKLY</span></h2>
+    <p class="intro">سه پیکربندی نهایی بعد از حذف مسیرهای مخرب.</p>
+
+    <h3>۱) Core3 A+ Sniper — BTC / ETH / SOL · ریسک ۰.۵٪ (پایدارترین)</h3>
+    <table>
+      <thead><tr><th>هفته</th><th>بازده</th><th>PnL</th><th>ترید</th><th>≥۳٪</th></tr></thead>
+      <tbody>
+        <tr class="miss"><td class="mono">2026-06-29</td><td class="mono">+0.07%</td><td class="mono">+$0.75</td><td>2</td><td>✗</td></tr>
+        <tr class="miss"><td class="mono">2026-07-06</td><td class="mono">+0.27%</td><td class="mono">+$2.77</td><td>4</td><td>✗</td></tr>
+        <tr class="miss"><td class="mono">2026-07-13</td><td class="mono">+0.60%</td><td class="mono">+$6.07</td><td>7</td><td>✗</td></tr>
+        <tr class="miss"><td class="mono">2026-07-20</td><td class="mono">+1.80%</td><td class="mono">+$18.34</td><td>4</td><td>✗</td></tr>
+        <tr class="hit"><td class="mono">2026-07-27</td><td class="mono pos">+3.11%</td><td class="mono pos">+$32.26</td><td>8</td><td>✓</td></tr>
+        <tr class="miss"><td class="mono">2026-08-03</td><td class="mono neg">−1.48%</td><td class="mono neg">−$15.85</td><td>6</td><td>✗</td></tr>
+      </tbody>
+    </table>
+    <p class="intro" style="margin-top:10px">جمع ۶ هفته: <b class="pos">+۵.۲۹٪</b> · Max DD <b>۱.۸٪</b> · WR حدود ۶۰–۶۴٪ · فقط ۱ هفته به ۳٪ رسید، ولی حساب زنده و آرام ماند.</p>
+
+    <h3>۲) Core3 · ریسک ۱٪ (تهاجمی‌تر روی همان قوانین)</h3>
+    <table>
+      <thead><tr><th>هفته</th><th>بازده</th><th>PnL</th><th>ترید</th><th>≥۳٪</th></tr></thead>
+      <tbody>
+        <tr class="miss"><td class="mono">2026-06-29</td><td class="mono">+0.15%</td><td class="mono">+$1.53</td><td>2</td><td>✗</td></tr>
+        <tr class="miss"><td class="mono">2026-07-06</td><td class="mono">+0.48%</td><td class="mono">+$4.86</td><td>4</td><td>✗</td></tr>
+        <tr class="miss"><td class="mono">2026-07-13</td><td class="mono">+1.13%</td><td class="mono">+$11.52</td><td>7</td><td>✗</td></tr>
+        <tr class="hit"><td class="mono">2026-07-20</td><td class="mono pos">+3.60%</td><td class="mono pos">+$37.25</td><td>4</td><td>✓</td></tr>
+        <tr class="hit"><td class="mono">2026-07-27</td><td class="mono pos">+6.31%</td><td class="mono pos">+$67.67</td><td>8</td><td>✓</td></tr>
+        <tr class="miss"><td class="mono">2026-08-03</td><td class="mono neg">−3.05%</td><td class="mono neg">−$34.72</td><td>6</td><td>✗</td></tr>
+      </tbody>
+    </table>
+    <p class="intro" style="margin-top:10px">جمع: <b class="pos">+۱۰.۴۹٪</b> · ۲ از ۶ هفته ≥۳٪ · DD حدود ۳.۶٪</p>
+
+    <h3>۳) Majors5 — BTC ETH SOL + SUI + AAVE · ریسک ۰.۸٪ (نزدیک‌ترین به هدف)</h3>
+    <table>
+      <thead><tr><th>هفته</th><th>بازده</th><th>PnL</th><th>ترید</th><th>≥۳٪</th></tr></thead>
+      <tbody>
+        <tr class="miss"><td class="mono">2026-06-29</td><td class="mono">+1.98%</td><td class="mono">+$20.38</td><td>5</td><td>✗</td></tr>
+        <tr class="hit"><td class="mono">2026-07-06</td><td class="mono pos">+6.96%</td><td class="mono pos">+$72.99</td><td>10</td><td>✓</td></tr>
+        <tr class="hit"><td class="mono">2026-07-13</td><td class="mono pos">+5.96%</td><td class="mono pos">+$66.89</td><td>12</td><td>✓</td></tr>
+        <tr class="hit"><td class="mono">2026-07-20</td><td class="mono pos">+4.59%</td><td class="mono pos">+$54.60</td><td>7</td><td>✓</td></tr>
+        <tr class="miss"><td class="mono">2026-07-27</td><td class="mono">−0.31%</td><td class="mono">−$3.90</td><td>14</td><td>✗</td></tr>
+        <tr class="miss"><td class="mono">2026-08-03</td><td class="mono neg">−3.31%</td><td class="mono neg">−$41.07</td><td>11</td><td>✗</td></tr>
+      </tbody>
+    </table>
+    <div class="banner" style="margin-top:12px">
+      <strong>هشدار overfit:</strong>
+      SUI و AAVE در همین نمونه خوب بودند. افزودنشان بعد از دیدن نتیجه، کمی data-mining است.
+      برای لایو یا Core3 را پایه بگیر، یا Majors5 را فقط با paper دو هفتهٔ جلو بپذیر.
+    </div>
+    <p class="intro">جمع: <b class="pos">+۱۹.۸۵٪</b> · بهترین hit-rate هدف (۳/۶) · DD حدود ۶.۹٪</p>
+  </section>
+
+  <section>
+    <h2>استراتژی پیشنهادی واقعی (نه افسانهٔ ۳٪ قطعی) <span class="tag">PLAYBOOK</span></h2>
+    <p class="intro">
+      اسم: <b>Core Hunter A+</b> —
+      همان شکارچی confluence که در ریسرچ بهترین نسبت بازده/ریسک را داد.
+      هدف واقع‌بینانه: رشد پایدار هفتگی متغیر (اغلب ۰–۲٪، گاهی ۳٪+، گاهی منفی کوچک)، نه گارانتی ۳٪.
+    </p>
+
+    <div class="grid2">
+      <div class="box">
+        <h4>یونیورس</h4>
+        <ul>
+          <li><b>پایه:</b> BTCUSDT, ETHUSDT, SOLUSDT</li>
+          <li><b>اختیاری بعد از validation:</b> SUI, AAVE</li>
+          <li>نه memeهای لحظه‌ای، نه ۲۰ کوین همزمان</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>ریسک</h4>
+        <ul>
+          <li>ریسک هر شکار: <b>۰.۵٪ تا ۱٪</b> اکانت</li>
+          <li>اهرم ≤۱۰ فقط برای margin</li>
+          <li>سقف ضرر روزانه: <b>۲.۵R</b> → توقف</li>
+          <li>سقف ضرر هفتگی: <b>۴٪</b> → توقف هفته</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>کارت امتیاز — فقط ≥۷ از ۸</h3>
+    <div class="grid2">
+      <div class="box">
+        <h4>LONG</h4>
+        <ul>
+          <li>1H و 15m: EMA9&gt;EMA21 و close&gt;VWAP</li>
+          <li>سشن فقط <b>۱۲:۰۰–۲۰:۰۰ UTC</b></li>
+          <li>۵م: لمس VWAP + reclaim بالای آن</li>
+          <li>حجم ≥۱.۵× SMA20 · کندل قوی · RSI(7) ∈۴۵–۶۸</li>
+          <li>ATR٪ در رژیم زنده</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>SHORT</h4>
+        <ul>
+          <li>1H و 15m: EMA9&lt;EMA21 و close&lt;VWAP</li>
+          <li>سشن ۱۲–۲۰ UTC</li>
+          <li>۵م: لمس VWAP + بسته شدن زیر آن</li>
+          <li>حجم ≥۱.۵× · کندل قوی · RSI(7) ∈۳۲–۵۵</li>
+          <li>ATR٪ زنده</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>خروج</h3>
+    <div class="box">
+      <ul>
+        <li><b>SL:</b> clamp(۱.۰۵×ATR14 / قیمت، ۰.۱۲٪ … ۰.۳۵٪)</li>
+        <li><b>TP:</b> ۲.۲ × فاصله SL</li>
+        <li><b>Time stop:</b> حداکثر ۳ ساعت</li>
+        <li>ورود روی close کندل تأیید ۵م — بدون chase</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>نمونه‌های واقعی Entry / SL / TP <span class="tag">EVIDENCE</span></h2>
+    <table>
+      <thead>
+        <tr><th>وقت</th><th>نماد</th><th>Side</th><th class="mono">Entry</th><th class="mono">SL</th><th class="mono">TP</th><th>نتیجه</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hit">
+          <td class="mono">07-29 18:35</td><td>BTC</td><td><span class="badge long">LONG 8/8</span></td>
+          <td class="mono">64195.16</td><td class="mono">64003.69</td><td class="mono">64616.39</td>
+          <td class="pos">TP ~+$20</td>
+        </tr>
+        <tr class="hit">
+          <td class="mono">07-22 14:55</td><td>ETH</td><td><span class="badge long">LONG</span></td>
+          <td class="mono">1933.39</td><td class="mono">1927.72</td><td class="mono">1945.87</td>
+          <td class="pos">TP ~+$20</td>
+        </tr>
+        <tr class="hit">
+          <td class="mono">07-29 14:10</td><td>SOL</td><td><span class="badge short">SHORT</span></td>
+          <td class="mono">73.473</td><td class="mono">73.664</td><td class="mono">73.051</td>
+          <td class="pos">TP ~+$19</td>
+        </tr>
+        <tr class="hit">
+          <td class="mono">08-05 16:00</td><td>SOL</td><td><span class="badge long">LONG</span></td>
+          <td class="mono">74.047</td><td class="mono">73.860</td><td class="mono">74.459</td>
+          <td class="pos">TP ~+$21</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>اگر هنوز روی ۳٪ هر هفته اصرار داری <span class="tag">MATH</span></h2>
+    <div class="grid2">
+      <div class="box">
+        <h4>ریاضیات لازم</h4>
+        <ul>
+          <li>با ریسک ۱٪ و expectancy ۰.۶R → حدود <b>۵ ترید خوب/هفته</b></li>
+          <li>باید WR پایدار &gt;۶۰٪ و RR≥۲ روی نمونهٔ بزرگ بماند</li>
+          <li>در ۶ هفتهٔ اخیر چنین edge ثابتی پیدا نشد</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>راه خطرناک (توصیه نمی‌شود)</h4>
+        <ul>
+          <li>ریسک ۲–۳٪ و اهرم بالا برای زور زدن به عدد</li>
+          <li>ترید کردن هر سیگنال ضعیف روی ۲۰ کوین</li>
+          <li>نتیجه در تست ما: DD ۳۰–۶۰٪</li>
+        </ul>
+      </div>
+    </div>
+    <div class="banner ok" style="margin-top:12px">
+      <strong>پیشنهاد عملی من:</strong>
+      Core Hunter A+ روی BTC/ETH/SOL با ریسک ۰.۵–۱٪ را اجرا کن.
+      هدف ذهنی را از «۳٪ هر هفته» به «رشد مرکب با DD پایین و هفته‌های منفی کوچک» عوض کن.
+      اگر ۳ هفتهٔ آینده paper روی Majors5 هم پایدار بود، آن‌وقت SUI/AAVE را اضافه کن.
+    </div>
+  </section>
+
+  <section>
+    <h2>فایل‌های تحقیق <span class="tag">REPO</span></h2>
+    <div class="box">
+      <ul>
+        <li><span class="mono">week6_target_research.py</span> — مقایسهٔ sleeveها روی ۲۰ کوین</li>
+        <li><span class="mono">target3_sniper_portfolio.py</span> — پورتفوی A+ با قفل هفتگی</li>
+        <li><span class="mono">sniper_hunter.py</span> — موتور شکارچی اصلی</li>
+        <li><span class="mono">target3_final.json</span> — اعداد خام نهایی</li>
+        <li><span class="mono">week6_research.json</span> — جزئیات مسیرهای شکست‌خورده</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    تحقیق بدون مجبور کردن داده به نتیجهٔ دلخواه · کارمزد و slip لحاظ شده · سود آینده تضمین نیست<br />
+    <span class="mono">~/Projects/crypto-scalp-backtest/target3_report.html</span>
+  </footer>
+</div>
+</body>
+</html>
