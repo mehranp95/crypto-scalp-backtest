@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>گزارش اسکالپ VWAP Pullback — هفته ۲ تا ۹ اوت ۲۰۲۶</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #0c1219;
+    --panel: #121a24;
+    --panel-2: #182231;
+    --line: #2a3a4d;
+    --muted: #8fa3b8;
+    --text: #e8eef5;
+    --mint: #3ddc97;
+    --mint-dim: rgba(61, 220, 151, 0.12);
+    --coral: #ff6b6b;
+    --coral-dim: rgba(255, 107, 107, 0.12);
+    --amber: #f0b429;
+    --amber-dim: rgba(240, 180, 41, 0.12);
+    --cyan: #5ec8ff;
+    --max: 1080px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Vazirmatn", system-ui, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 90% -10%, rgba(94, 200, 255, 0.08), transparent 55%),
+      radial-gradient(900px 500px at 0% 30%, rgba(61, 220, 151, 0.05), transparent 50%),
+      var(--ink);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15.5px;
+  }
+
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; letter-spacing: -0.02em; }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 32px 20px 80px; }
+
+  header.hero {
+    border: 1px solid var(--line);
+    background: linear-gradient(165deg, var(--panel-2), var(--panel));
+    padding: 36px 28px 28px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.18;
+    pointer-events: none;
+  }
+
+  header.hero > * { position: relative; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family: "IBM Plex Mono", monospace;
+    margin-bottom: 14px;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 8px; height: 8px;
+    background: var(--mint);
+    box-shadow: 0 0 0 3px var(--mint-dim);
+  }
+
+  h1 {
+    font-size: clamp(1.6rem, 3.5vw, 2.35rem);
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+
+  .lede { color: var(--muted); max-width: 62ch; font-size: 1.02rem; }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .chip {
+    border: 1px solid var(--line);
+    background: rgba(0,0,0,0.25);
+    padding: 6px 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .chip strong { color: var(--text); font-weight: 600; }
+
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 18px 16px;
+  }
+  .kpi .label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .kpi .val {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .pos { color: var(--mint); }
+  .neg { color: var(--coral); }
+  .neu { color: var(--amber); }
+
+  section {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 26px 24px;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .tag {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--cyan);
+    border: 1px solid var(--line);
+    padding: 2px 8px;
+  }
+  .sec-intro { color: var(--muted); margin-bottom: 18px; font-size: 0.95rem; }
+
+  h3 { font-size: 1rem; font-weight: 700; margin: 18px 0 10px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+  .rule-box {
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    padding: 14px 16px;
+  }
+  .rule-box h4 {
+    font-size: 13px;
+    color: var(--cyan);
+    font-family: "IBM Plex Mono", monospace;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .rule-box ul { padding-right: 18px; color: var(--muted); }
+  .rule-box li { margin-bottom: 4px; }
+  .rule-box li strong { color: var(--text); font-weight: 600; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 8px;
+    text-align: right;
+    vertical-align: middle;
+  }
+  th {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+  td.mono, th.mono { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; }
+  tr:last-child td { border-bottom: none; }
+  tr.win { background: var(--mint-dim); }
+  tr.loss { background: var(--coral-dim); }
+
+  .badge {
+    display: inline-block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    padding: 2px 8px;
+    border: 1px solid var(--line);
+    font-weight: 500;
+  }
+  .badge.long { color: var(--mint); border-color: rgba(61,220,151,0.4); background: var(--mint-dim); }
+  .badge.short { color: var(--coral); border-color: rgba(255,107,107,0.4); background: var(--coral-dim); }
+  .badge.tp { color: var(--mint); }
+  .badge.sl { color: var(--coral); }
+
+  .bars {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bar-row { display: grid; grid-template-columns: 160px 1fr 70px; gap: 10px; align-items: center; }
+  .bar-row .name { font-size: 12.5px; color: var(--muted); }
+  .bar-track {
+    height: 10px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    position: absolute;
+    top: 0;
+  }
+  .bar-fill.pos { background: var(--mint); right: 50%; }
+  .bar-fill.neg { background: var(--coral); left: 50%; }
+  .bar-mid {
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--line);
+  }
+  .bar-val { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; text-align: left; }
+
+  .sym-card {
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    padding: 16px;
+  }
+  .sym-card .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .sym-card .head h3 { margin: 0; font-family: "IBM Plex Mono", monospace; font-size: 1.05rem; }
+  .statline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    font-size: 12.5px;
+  }
+  .statline span { color: var(--muted); }
+  .statline b { font-family: "IBM Plex Mono", monospace; font-weight: 500; color: var(--text); }
+
+  .callout {
+    border-right: 3px solid var(--amber);
+    background: var(--amber-dim);
+    padding: 14px 16px;
+    margin-top: 14px;
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+  .callout.warn { border-color: var(--coral); background: var(--coral-dim); }
+  .callout.ok { border-color: var(--mint); background: var(--mint-dim); }
+
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .flow-step {
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 12.5px;
+  }
+  .flow-step .n {
+    font-family: "IBM Plex Mono", monospace;
+    color: var(--cyan);
+    font-size: 11px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  footer {
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 12.5px;
+    text-align: center;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 820px) {
+    .kpis, .grid-2, .grid-3, .flow { grid-template-columns: 1fr; }
+    .bar-row { grid-template-columns: 1fr; gap: 4px; }
+    .bar-val { text-align: right; }
+    table { display: block; overflow-x: auto; white-space: nowrap; }
+  }
+
+  @media print {
+    body { background: #fff; color: #111; }
+    header.hero, section, .kpi, .sym-card, .rule-box, .flow-step {
+      background: #fff !important;
+      border-color: #ccc !important;
+      color: #111;
+    }
+    .muted, .lede, .sec-intro, .kpi .label, th { color: #555 !important; }
+    .pos { color: #0a7a4a !important; }
+    .neg { color: #c0392b !important; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .kpi, section { animation: rise 0.45s ease both; }
+    .kpi:nth-child(2) { animation-delay: 0.05s; }
+    .kpi:nth-child(3) { animation-delay: 0.1s; }
+    .kpi:nth-child(4) { animation-delay: 0.15s; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">CRYPTO SCALP DESK · BACKTEST REPORT</div>
+      <h1>گزارش استراتژی اسکالپ<br />VWAP Pullback (فیلتر سشن)</h1>
+      <p class="lede">
+        بک‌تست روی دادهٔ واقعی Binance برای BTC، ETH و SOL در بازهٔ ۲ تا ۹ اوت ۲۰۲۶.
+        اهرم حداکثر ۱۰×، ریسک ۱٪ در هر معامله، با احتساب کارمزد و slippage.
+      </p>
+      <div class="meta-row">
+        <div class="chip"><strong>بازه:</strong> 2026-08-02 → 2026-08-09 UTC</div>
+        <div class="chip"><strong>تایم‌فریم:</strong> Bias 15m · Entry 5m</div>
+        <div class="chip"><strong>سشن:</strong> 12:00–20:00 UTC</div>
+        <div class="chip"><strong>منبع:</strong> Binance public klines</div>
+      </div>
+    </header>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="label">PnL ترکیبی (۳×$1000)</div>
+        <div class="val pos">+$58.72</div>
+        <div class="sub">نسخهٔ نهایی با فیلتر سشن</div>
+      </div>
+      <div class="kpi">
+        <div class="label">تعداد معاملات</div>
+        <div class="val">17</div>
+        <div class="sub">BTC 5 · ETH 6 · SOL 6</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Win Rate (کل)</div>
+        <div class="val">70.6%</div>
+        <div class="sub">TP ۱۲ · SL ۵ · Time ۰</div>
+      </div>
+      <div class="kpi">
+        <div class="label">بهترین نماد</div>
+        <div class="val pos">ETH</div>
+        <div class="sub">+$45.57 · PF 3.58 · WR 83%</div>
+      </div>
+    </div>
+
+    <section>
+      <h2>خلاصه اجرایی <span class="tag">EXEC</span></h2>
+      <p class="sec-intro">
+        از بین الگوهای رایج اسکالپ ۲۰۲۵–۲۰۲۶، ترکیب <strong>VWAP Pullback + EMA 9/21 + RSI(7)</strong>
+        با فیلتر سشن لندن/نیویورک بهترین نتیجه را روی همین هفته داشت.
+        نسخهٔ خام بدون فیلتر سشن به‌خاطر حجم بالای ترید و کارمزد، زیان‌ده بود.
+      </p>
+      <div class="callout ok">
+        <strong>نتیجهٔ عملی:</strong> بله — در چند نقطهٔ مشخص هفته (مثلاً ETH Long در ۲ اوت ۱۷:۳۵ و BTC Long در ۸ اوت ۱۲:۴۵)
+        استراتژی پوزیشن‌های تمیز با Entry / SL / TP کامل گرفت و TP زد.
+        اما یک هفته برای اثبات edge کافی نیست.
+      </div>
+    </section>
+
+    <section>
+      <h2>قوانین کامل استراتژی <span class="tag">RULES</span></h2>
+      <p class="sec-intro">هر معامله باید هر سه نقطه را از قبل داشته باشد: ورود، حد ضرر، حد سود.</p>
+
+      <div class="flow">
+        <div class="flow-step"><span class="n">01</span>Bias روی ۱۵ دقیقه</div>
+        <div class="flow-step"><span class="n">02</span>سشن ۱۲–۲۰ UTC</div>
+        <div class="flow-step"><span class="n">03</span>لمس + Reclaim روی VWAP</div>
+        <div class="flow-step"><span class="n">04</span>ورود روی close کندل ۵م</div>
+        <div class="flow-step"><span class="n">05</span>خروج SL / TP / ۲ساعت</div>
+      </div>
+
+      <div class="grid-2" style="margin-top:18px">
+        <div class="rule-box">
+          <h4>LONG</h4>
+          <ul>
+            <li><strong>Bias ۱۵م:</strong> EMA9 &gt; EMA21 و close &gt; VWAP</li>
+            <li><strong>سشن:</strong> فقط ۱۲:۰۰ تا ۲۰:۰۰ UTC</li>
+            <li><strong>ورود ۵م:</strong> کندل قبلی VWAP را لمس کند؛ کندل فعلی بالای VWAP بسته شود</li>
+            <li><strong>تأیید:</strong> EMA9 &gt; EMA21 روی ۵م · RSI(7) بین ۴۰ تا ۶۸</li>
+            <li><strong>SL:</strong> clamp(۱×ATR۱۴ / قیمت، ۰.۱۲٪ … ۰.۳۵٪) زیر ورود</li>
+            <li><strong>TP:</strong> ۱.۸ برابر فاصلهٔ SL بالای ورود</li>
+          </ul>
+        </div>
+        <div class="rule-box">
+          <h4>SHORT</h4>
+          <ul>
+            <li><strong>Bias ۱۵م:</strong> EMA9 &lt; EMA21 و close &lt; VWAP</li>
+            <li><strong>سشن:</strong> فقط ۱۲:۰۰ تا ۲۰:۰۰ UTC</li>
+            <li><strong>ورود ۵م:</strong> کندل قبلی VWAP را لمس کند؛ کندل فعلی زیر VWAP بسته شود</li>
+            <li><strong>تأیید:</strong> EMA9 &lt; EMA21 روی ۵م · RSI(7) بین ۳۲ تا ۶۰</li>
+            <li><strong>SL:</strong> clamp(۱×ATR۱۴ / قیمت، ۰.۱۲٪ … ۰.۳۵٪) بالای ورود</li>
+            <li><strong>TP:</strong> ۱.۸ برابر فاصلهٔ SL پایین ورود</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>مدیریت سرمایه و اهرم</h3>
+      <div class="grid-3">
+        <div class="rule-box">
+          <h4>RISK</h4>
+          <ul>
+            <li>ریسک هر ترید: <strong>۱٪ اکانت</strong></li>
+            <li>خروج زمانی: <strong>۲۴ کندل ۵م = ۲ ساعت</strong></li>
+            <li>یک پوزیشن هم‌زمان روی هر نماد</li>
+          </ul>
+        </div>
+        <div class="rule-box">
+          <h4>SIZE · 10×</h4>
+          <ul>
+            <li><strong>notional</strong> = risk_usd ÷ stop%</li>
+            <li><strong>margin</strong> = notional ÷ ۱۰</li>
+            <li>اگر margin &gt; ۹۵٪ اکانت → سایز کات می‌شود</li>
+          </ul>
+        </div>
+        <div class="rule-box">
+          <h4>COSTS</h4>
+          <ul>
+            <li>کارمزد رفت‌وبرگشت: <strong>۰.۰۸٪</strong></li>
+            <li>Slippage مدل‌شده: <strong>۰.۰۲٪</strong></li>
+            <li>شروع اکانت هر نماد: <strong>$1000</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>مقایسه الگوریتم‌ها <span class="tag">A/B</span></h2>
+      <p class="sec-intro">
+        پنج واریانت روی همان هفته و همان هزینه تست شد. محور صفر در وسط نوار است.
+      </p>
+      <div class="bars">
+        <div class="bar-row">
+          <div class="name">C · VWAP + Session ★</div>
+          <div class="bar-track"><div class="bar-mid"></div><div class="bar-fill pos" style="width:10.5%"></div></div>
+          <div class="bar-val pos">+$58.72</div>
+        </div>
+        <div class="bar-row">
+          <div class="name">D · Vol+Session RR2.5</div>
+          <div class="bar-track"><div class="bar-mid"></div><div class="bar-fill pos" style="width:6.4%"></div></div>
+          <div class="bar-val pos">+$35.73</div>
+        </div>
+        <div class="bar-row">
+          <div class="name">B · VWAP + Volume</div>
+          <div class="bar-track"><div class="bar-mid"></div><div class="bar-fill neg" style="width:9%"></div></div>
+          <div class="bar-val neg">−$50.17</div>
+        </div>
+        <div class="bar-row">
+          <div class="name">E · EMA Cross + Session</div>
+          <div class="bar-track"><div class="bar-mid"></div><div class="bar-fill neg" style="width:28.4%"></div></div>
+          <div class="bar-val neg">−$158.20</div>
+        </div>
+        <div class="bar-row">
+          <div class="name">A · Base VWAP (بدون فیلتر)</div>
+          <div class="bar-track"><div class="bar-mid"></div><div class="bar-fill neg" style="width:50%"></div></div>
+          <div class="bar-val neg">−$278.77</div>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:16px">
+        <strong>درس کلیدی:</strong> اسکالپ بدون فیلتر سشن روی این هفته ۹۴ ترید تولید کرد و کارمزد edge را بلعید.
+        کم‌تر ترید کردن با سشن نقدشونده، نتیجه را از −$279 به +$59 برگرداند.
+      </div>
+    </section>
+
+    <section>
+      <h2>نتایج به تفکیک نماد <span class="tag">SYMBOLS</span></h2>
+      <div class="grid-3">
+        <div class="sym-card">
+          <div class="head">
+            <h3>BTCUSDT</h3>
+            <span class="mono neg">−$2.81</span>
+          </div>
+          <div class="statline">
+            <div><span>Trades</span><br /><b>5</b></div>
+            <div><span>Win rate</span><br /><b>60%</b></div>
+            <div><span>Profit factor</span><br /><b>0.92</b></div>
+            <div><span>Max DD</span><br /><b>3.36%</b></div>
+            <div><span>Avg R</span><br /><b>−0.05</b></div>
+            <div><span>TP / SL</span><br /><b>3 / 2</b></div>
+          </div>
+        </div>
+        <div class="sym-card">
+          <div class="head">
+            <h3>ETHUSDT</h3>
+            <span class="mono pos">+$45.57</span>
+          </div>
+          <div class="statline">
+            <div><span>Trades</span><br /><b>6</b></div>
+            <div><span>Win rate</span><br /><b>83.3%</b></div>
+            <div><span>Profit factor</span><br /><b>3.58</b></div>
+            <div><span>Max DD</span><br /><b>1.70%</b></div>
+            <div><span>Avg R</span><br /><b>+0.75</b></div>
+            <div><span>TP / SL</span><br /><b>5 / 1</b></div>
+          </div>
+        </div>
+        <div class="sym-card">
+          <div class="head">
+            <h3>SOLUSDT</h3>
+            <span class="mono pos">+$15.96</span>
+          </div>
+          <div class="statline">
+            <div><span>Trades</span><br /><b>6</b></div>
+            <div><span>Win rate</span><br /><b>66.7%</b></div>
+            <div><span>Profit factor</span><br /><b>1.49</b></div>
+            <div><span>Max DD</span><br /><b>1.61%</b></div>
+            <div><span>Avg R</span><br /><b>+0.27</b></div>
+            <div><span>TP / SL</span><br /><b>4 / 2</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>دفتر معاملات — Entry / SL / TP <span class="tag">TRADES</span></h2>
+      <p class="sec-intro">تمام تریدهای نسخهٔ نهایی در هفته. زمان‌ها UTC هستند.</p>
+
+      <h3>BTCUSDT</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Side</th><th>ورود</th><th class="mono">Entry</th><th class="mono">SL</th><th class="mono">TP</th>
+            <th class="mono">Exit</th><th>دلیل</th><th class="mono">R</th><th class="mono">PnL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="win">
+            <td><span class="badge long">LONG</span></td>
+            <td class="mono">08-02 17:35</td>
+            <td class="mono">63318.33</td><td class="mono">63242.35</td><td class="mono">63455.10</td>
+            <td class="mono">63448.75</td><td><span class="badge tp">TP</span></td>
+            <td class="mono pos">+1.05</td><td class="mono pos">+$10.50</td>
+          </tr>
+          <tr class="win">
+            <td><span class="badge long">LONG</span></td>
+            <td class="mono">08-02 19:05</td>
+            <td class="mono">63358.39</td><td class="mono">63282.36</td><td class="mono">63495.24</td>
+            <td class="mono">63488.89</td><td><span class="badge tp">TP</span></td>
+            <td class="mono pos">+1.05</td><td class="mono pos">+$10.61</td>
+          </tr>
+          <tr class="loss">
+            <td><span class="badge long">LONG</span></td>
+            <td class="mono">08-06 16:40</td>
+            <td class="mono">64723.27</td><td class="mono">64631.60</td><td class="mono">64888.28</td>
+            <td class="mono">64625.14</td><td><span class="badge sl">SL</span></td>
+            <td class="mono neg">−1.64</td><td class="mono neg">−$16.70</td>
+          </tr>
+          <tr class="loss">
+            <td><span class="badge short">SHORT</span></td>
+            <td class="mono">08-07 18:20</td>
+            <td class="mono">64793.52</td><td class="mono">64871.27</td><td class="mono">64653.57</td>
+            <td class="mono">64877.76</td><td><span class="badge sl">SL</span></td>
+            <td class="mono neg">−1.75</td><td class="mono neg">−$17.58</td>
+          </tr>
+          <tr class="win">
+            <td><span class="badge long">LONG</span></td>
+            <td class="mono">08-08 12:45</td>
+            <td class="mono">65014.08</td><td class="mono">64936.06</td><td class="mono">65154.51</td>
+            <td class="mono">65148.00</td><td><span class="badge tp">TP</span></td>
+            <td class="mono pos">+1.05</td><td class="mono pos">+$10.36</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>ETHUSDT</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Side</th><th>ورود</th><th class="mono">Entry</th><th class="mono">SL</th><th class="mono">TP</th>
+            <th class="mono">Exit</th><th>دلیل</th><th class="mono">R</th><th class="mono">PnL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="win">
+            <td><span class="badge long">LONG</span></td>
+            <td class="mono">08-02 17:35</td>
+            <td class="mono">1868.42</td><td class="mono">1866.13</td><td class="mono">1872.54</td>
+            <td class="mono">1872.35</td><td><span class="badge tp">TP</span></td>
+            <td class="mono pos">+1.07</td><td class="mono pos">+$10.66</td>
+          </tr>
+          <tr class="win">
+            <td><span class="badge long">LONG</span></td>
+            <td class="mono">08-05 14:30</td>
+            <td class="mono">1871.91</td><td class="mono">1866.79</td><td class="mono">1881.11</td>
+            <td class="mono">1880.92</td><td><span class="badge tp">TP</span></td>
+            <td class="mono pos">+1.47</td><td class="mono pos">+$14.86</td>
+          </tr>
+          <tr class="win">
+            <td><span class="badge short">SHORT</span></td>
+            <td class="mono">08-06 12:40</td>
+            <td class="mono">1903.70</td><td class="mono">1905.98</td><td class="mono">1899.59</td>
+            <td class="mono">1899.78</td><td><span class="badge tp">TP</span></td>
+            <td class="mono pos">+1.05</td><td class="mono pos">+$10.77</td>
+          </tr>
+          <tr class="loss">
+            <td><span class="badge short">SHORT</span></td>
+            <td class="mono">08-06 19:20</td>
+            <td class="mono">1907.51</td><td class="mono">1909.95</td><td class="mono">1903.12</td>
+            <td class="mono">1910.14</td><td><span class="badge sl">SL</span></td>
+            <td class="mono neg">−1.70</td><td class="mono neg">−$17.66</td>
+          </tr>
+          <tr class="win">
+            <td><span class="badge short">SHORT</span></td>
+            <td class="mono">08-07 16:25</td>
+            <td class="mono">1914.78</td><td class="mono">1918.86</td><td class="mono">1907.43</td>
+            <td class="mono">1907.63</td><td><span class="badge tp">TP</span></td>
+            <td class="mono pos">+1.38</td><td class="mono pos">+$14.03</td>
+          </tr>
+          <tr class="win">
+            <td><span class="badge short">SHORT</span></td>
+            <td class="mono">08-07 18:20</td>
+            <td class="mono">1912.43</td><td class="mono">1915.56</td><td class="mono">1906.80</td>
+            <td class="mono">1906.99</td><td><span class="badge tp">TP</span></td>
+            <td class="mono pos">+1.25</td><td class="mono pos">+$12.91</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>SOLUSDT</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Side</th><th>ورود</th><th class="mono">Entry</th><th class="mono">SL</th><th class="mono">TP</th>
+            <th class="mono">Exit</th><th>دلیل</th><th class="mono">R</th><th class="mono">PnL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="win">
+            <td><span class="badge short">SHORT</span></td>
+            <td class="mono">08-02 12:15</td>
+            <td class="mono">73.163</td><td class="mono">73.255</td><td class="mono">72.997</td>
+            <td class="mono">73.004</td><td><span class="badge tp">TP</span></td>
+            <td class="mono pos">+1.09</td><td class="mono pos">+$10.85</td>
+          </tr>
+          <tr class="win">
+            <td><span class="badge long">LONG</span></td>
+            <td class="mono">08-02 17:00</td>
+            <td class="mono">73.197</td><td class="mono">73.109</td><td class="mono">73.355</td>
+            <td class="mono">73.348</td><td><span class="badge tp">TP</span></td>
+            <td class="mono pos">+1.05</td><td class="mono pos">+$10.61</td>
+          </tr>
+          <tr class="loss">
+            <td><span class="badge long">LONG</span></td>
+            <td class="mono">08-05 12:55</td>
+            <td class="mono">74.087</td><td class="mono">73.970</td><td class="mono">74.298</td>
+            <td class="mono">73.963</td><td><span class="badge sl">SL</span></td>
+            <td class="mono neg">−1.57</td><td class="mono neg">−$16.03</td>
+          </tr>
+          <tr class="win">
+            <td><span class="badge short">SHORT</span></td>
+            <td class="mono">08-05 13:20</td>
+            <td class="mono">73.873</td><td class="mono">73.988</td><td class="mono">73.664</td>
+            <td class="mono">73.672</td><td><span class="badge tp">TP</span></td>
+            <td class="mono pos">+1.23</td><td class="mono pos">+$12.32</td>
+          </tr>
+          <tr class="win">
+            <td><span class="badge long">LONG</span></td>
+            <td class="mono">08-05 15:25</td>
+            <td class="mono">74.027</td><td class="mono">73.835</td><td class="mono">74.374</td>
+            <td class="mono">74.366</td><td><span class="badge tp">TP</span></td>
+            <td class="mono pos">+1.45</td><td class="mono pos">+$14.79</td>
+          </tr>
+          <tr class="loss">
+            <td><span class="badge short">SHORT</span></td>
+            <td class="mono">08-07 18:30</td>
+            <td class="mono">73.423</td><td class="mono">73.532</td><td class="mono">73.226</td>
+            <td class="mono">73.539</td><td><span class="badge sl">SL</span></td>
+            <td class="mono neg">−1.61</td><td class="mono neg">−$16.59</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>نمونه‌های برجسته هفته <span class="tag">SPOTLIGHT</span></h2>
+      <div class="grid-2">
+        <div class="rule-box">
+          <h4>WIN · ETH LONG — 2 Aug 17:35</h4>
+          <ul>
+            <li>Entry <strong class="mono">1868.42</strong></li>
+            <li>SL <strong class="mono">1866.13</strong> (−۰.۱۲٪)</li>
+            <li>TP <strong class="mono">1872.54</strong> (+۰.۲۲٪ ≈ 1.8R)</li>
+            <li>خروج TP بعد از ۱۲ کندل · <strong class="pos">+$10.66</strong></li>
+            <li>هم‌زمان BTC و SOL هم سیگنال مشابه در همان پنجره دادند</li>
+          </ul>
+        </div>
+        <div class="rule-box">
+          <h4>WIN · BTC LONG — 8 Aug 12:45</h4>
+          <ul>
+            <li>Entry <strong class="mono">65014.08</strong></li>
+            <li>SL <strong class="mono">64936.06</strong></li>
+            <li>TP <strong class="mono">65154.51</strong></li>
+            <li>خروج TP بعد از ۲۰ کندل · <strong class="pos">+$10.36</strong></li>
+            <li>نمونهٔ تمیز pullback به VWAP در سشن نیویورک</li>
+          </ul>
+        </div>
+        <div class="rule-box">
+          <h4>LOSS · BTC SHORT — 7 Aug 18:20</h4>
+          <ul>
+            <li>Entry <strong class="mono">64793.52</strong></li>
+            <li>SL <strong class="mono">64871.27</strong></li>
+            <li>TP <strong class="mono">64653.57</strong></li>
+            <li>خروج SL · <strong class="neg">−$17.58</strong> (−1.75R با کارمزد)</li>
+            <li>ریسک کنترل‌شده؛ اکانت زنده ماند چون سایز بر اساس ۱٪ بود</li>
+          </ul>
+        </div>
+        <div class="rule-box">
+          <h4>WIN · SOL LONG — 5 Aug 15:25</h4>
+          <ul>
+            <li>Entry <strong class="mono">74.027</strong></li>
+            <li>SL <strong class="mono">73.835</strong></li>
+            <li>TP <strong class="mono">74.374</strong></li>
+            <li>خروج TP · <strong class="pos">+$14.79</strong> (+1.45R)</li>
+            <li>ATR کمی پهن‌تر → RR واقعی نزدیک‌تر به هدف</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>محدودیت‌ها و توصیه <span class="tag">RISK</span></h2>
+      <div class="callout warn">
+        این گزارش بک‌تست کوتاه‌مدت است، نه توصیهٔ سرمایه‌گذاری.
+        ۱۷ معامله در ۷ روز از نظر آماری ضعیف است. قبل از لایو:
+        بک‌تست ۳۰–۹۰ روزه، paper trade حداقل ۲ هفته، و سقف ضرر روزانه (مثلاً ۳R) تعریف کنید.
+      </div>
+      <div class="grid-2" style="margin-top:14px">
+        <div class="rule-box">
+          <h4>چه کار می‌کند</h4>
+          <ul>
+            <li>قوانین ورود/خروج کاملاً مکانیکی</li>
+            <li>فیلتر سشن کارمزد مرده را کم می‌کند</li>
+            <li>اهرم ۱۰ فقط برای سایز؛ ریسک همچنان ۱٪ اکانت است</li>
+            <li>ETH در این هفته بهترین fit بود</li>
+          </ul>
+        </div>
+        <div class="rule-box">
+          <h4>گام بعدی پیشنهادی</h4>
+          <ul>
+            <li>بک‌تست ۹۰ روزه روی ETHUSDT</li>
+            <li>Paper live با همان قوانین</li>
+            <li>سقف ضرر روزانه ۳R و توقف معامله</li>
+            <li>اجتناب از سشن آسیا مگر با فیلتر جدا</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      فایل پروژه: <span class="mono">~/Projects/crypto-scalp-backtest</span><br />
+      اجرا: <span class="mono">python3 scalp_backtest.py</span> · مقایسه: <span class="mono">python3 compare_variants.py</span><br />
+      گزارش تولیدشده برای بازهٔ 2–9 Aug 2026 · بدون تضمین سود آینده
+    </footer>
+  </div>
+</body>
+</html>

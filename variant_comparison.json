@@ -1,0 +1,377 @@
+{
+  "aggregate": {
+    "A_base_vwap": -278.77,
+    "B_vwap_vol": -50.17,
+    "C_vwap_session": 58.72,
+    "D_vwap_vol_session_rr25": 35.730000000000004,
+    "E_ema_cross_session": -158.2
+  },
+  "best": "C_vwap_session",
+  "by_symbol": {
+    "BTCUSDT": {
+      "A_base_vwap": {
+        "trades": 28,
+        "win_rate": 42.9,
+        "profit_factor": 0.49,
+        "net_pnl": -117.87,
+        "end_equity": 882.13,
+        "max_dd_pct": 15.68,
+        "avg_r": -0.439,
+        "tp": 11,
+        "sl": 12,
+        "time": 5
+      },
+      "B_vwap_vol": {
+        "trades": 10,
+        "win_rate": 60.0,
+        "profit_factor": 1.28,
+        "net_pnl": 13.75,
+        "end_equity": 1013.75,
+        "max_dd_pct": 2.46,
+        "avg_r": 0.144,
+        "tp": 6,
+        "sl": 2,
+        "time": 2
+      },
+      "C_vwap_session": {
+        "trades": 5,
+        "win_rate": 60.0,
+        "profit_factor": 0.92,
+        "net_pnl": -2.81,
+        "end_equity": 997.19,
+        "max_dd_pct": 3.36,
+        "avg_r": -0.047,
+        "tp": 3,
+        "sl": 2,
+        "time": 0
+      },
+      "D_vwap_vol_session_rr25": {
+        "trades": 2,
+        "win_rate": 100.0,
+        "profit_factor": Infinity,
+        "net_pnl": 18.23,
+        "end_equity": 1018.23,
+        "max_dd_pct": 0.0,
+        "avg_r": 0.911,
+        "tp": 1,
+        "sl": 0,
+        "time": 1
+      },
+      "E_ema_cross_session": {
+        "trades": 3,
+        "win_rate": 33.3,
+        "profit_factor": 0.35,
+        "net_pnl": -21.45,
+        "end_equity": 978.55,
+        "max_dd_pct": 2.14,
+        "avg_r": -0.711,
+        "tp": 1,
+        "sl": 2,
+        "time": 0
+      }
+    },
+    "ETHUSDT": {
+      "A_base_vwap": {
+        "trades": 39,
+        "win_rate": 51.3,
+        "profit_factor": 0.78,
+        "net_pnl": -63.94,
+        "end_equity": 936.06,
+        "max_dd_pct": 9.58,
+        "avg_r": -0.16,
+        "tp": 20,
+        "sl": 16,
+        "time": 3
+      },
+      "B_vwap_vol": {
+        "trades": 6,
+        "win_rate": 33.3,
+        "profit_factor": 0.4,
+        "net_pnl": -31.18,
+        "end_equity": 968.82,
+        "max_dd_pct": 4.13,
+        "avg_r": -0.519,
+        "tp": 2,
+        "sl": 2,
+        "time": 2
+      },
+      "C_vwap_session": {
+        "trades": 6,
+        "win_rate": 83.3,
+        "profit_factor": 3.58,
+        "net_pnl": 45.57,
+        "end_equity": 1045.57,
+        "max_dd_pct": 1.7,
+        "avg_r": 0.752,
+        "tp": 5,
+        "sl": 1,
+        "time": 0
+      },
+      "D_vwap_vol_session_rr25": {
+        "trades": 1,
+        "win_rate": 100.0,
+        "profit_factor": Infinity,
+        "net_pnl": 17.5,
+        "end_equity": 1017.5,
+        "max_dd_pct": 0.0,
+        "avg_r": 1.75,
+        "tp": 1,
+        "sl": 0,
+        "time": 0
+      },
+      "E_ema_cross_session": {
+        "trades": 5,
+        "win_rate": 20.0,
+        "profit_factor": 0.22,
+        "net_pnl": -48.58,
+        "end_equity": 951.42,
+        "max_dd_pct": 4.86,
+        "avg_r": -0.984,
+        "tp": 1,
+        "sl": 4,
+        "time": 0
+      }
+    },
+    "SOLUSDT": {
+      "A_base_vwap": {
+        "trades": 27,
+        "win_rate": 44.4,
+        "profit_factor": 0.58,
+        "net_pnl": -96.96,
+        "end_equity": 903.04,
+        "max_dd_pct": 13.25,
+        "avg_r": -0.368,
+        "tp": 12,
+        "sl": 14,
+        "time": 1
+      },
+      "B_vwap_vol": {
+        "trades": 2,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "net_pnl": -32.74,
+        "end_equity": 967.26,
+        "max_dd_pct": 3.27,
+        "avg_r": -1.651,
+        "tp": 0,
+        "sl": 2,
+        "time": 0
+      },
+      "C_vwap_session": {
+        "trades": 6,
+        "win_rate": 66.7,
+        "profit_factor": 1.49,
+        "net_pnl": 15.96,
+        "end_equity": 1015.96,
+        "max_dd_pct": 1.61,
+        "avg_r": 0.273,
+        "tp": 4,
+        "sl": 2,
+        "time": 0
+      },
+      "D_vwap_vol_session_rr25": {
+        "trades": 0,
+        "win_rate": 0,
+        "profit_factor": 0,
+        "net_pnl": 0,
+        "end_equity": 1000.0,
+        "max_dd_pct": 0,
+        "avg_r": 0,
+        "tp": 0,
+        "sl": 0,
+        "time": 0
+      },
+      "E_ema_cross_session": {
+        "trades": 6,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "net_pnl": -88.17,
+        "end_equity": 911.83,
+        "max_dd_pct": 8.82,
+        "avg_r": -1.526,
+        "tp": 0,
+        "sl": 6,
+        "time": 0
+      }
+    }
+  },
+  "showcase": {
+    "BTCUSDT": {
+      "B_vwap_vol": [
+        {
+          "side": "long",
+          "entry_time": "2026-08-02 17:35:00+00:00",
+          "entry": 63318.3312,
+          "stop": 63242.349203,
+          "take": 63455.098795,
+          "exit": 63448.753286,
+          "reason": "tp",
+          "pnl_usd": 10.5,
+          "pnl_r": 1.05
+        },
+        {
+          "side": "short",
+          "entry_time": "2026-08-04 00:05:00+00:00",
+          "entry": 63543.654999,
+          "stop": 63619.907385,
+          "take": 63406.400704,
+          "exit": 63412.741344,
+          "reason": "tp",
+          "pnl_usd": 10.61,
+          "pnl_r": 1.05
+        },
+        {
+          "side": "short",
+          "entry_time": "2026-08-07 00:10:00+00:00",
+          "entry": 64283.571,
+          "stop": 64360.711285,
+          "take": 64144.718487,
+          "exit": 64367.147356,
+          "reason": "sl",
+          "pnl_usd": -18.06,
+          "pnl_r": -1.75
+        }
+      ],
+      "D_vwap_vol_session_rr25": [
+        {
+          "side": "long",
+          "entry_time": "2026-08-02 17:35:00+00:00",
+          "entry": 63318.3312,
+          "stop": 63242.349203,
+          "take": 63508.286194,
+          "exit": 63501.935365,
+          "reason": "tp",
+          "pnl_usd": 17.5,
+          "pnl_r": 1.75
+        }
+      ],
+      "E_ema_cross_session": [
+        {
+          "side": "long",
+          "entry_time": "2026-08-04 18:05:00+00:00",
+          "entry": 64131.122471,
+          "stop": 64036.416445,
+          "take": 64301.593318,
+          "exit": 64295.163159,
+          "reason": "tp",
+          "pnl_usd": 11.72,
+          "pnl_r": 1.19
+        },
+        {
+          "side": "long",
+          "entry_time": "2026-08-04 17:05:00+00:00",
+          "entry": 64134.742833,
+          "stop": 64034.218778,
+          "take": 64315.686132,
+          "exit": 64027.815356,
+          "reason": "sl",
+          "pnl_usd": -15.74,
+          "pnl_r": -1.574
+        }
+      ]
+    },
+    "ETHUSDT": {
+      "B_vwap_vol": [
+        {
+          "side": "long",
+          "entry_time": "2026-08-02 18:30:00+00:00",
+          "entry": 1870.98708,
+          "stop": 1868.741896,
+          "take": 1875.028412,
+          "exit": 1874.840909,
+          "reason": "tp",
+          "pnl_usd": 10.5,
+          "pnl_r": 1.05
+        },
+        {
+          "side": "long",
+          "entry_time": "2026-08-08 09:20:00+00:00",
+          "entry": 1916.471628,
+          "stop": 1914.171862,
+          "take": 1920.611207,
+          "exit": 1920.419146,
+          "reason": "tp",
+          "pnl_usd": 10.18,
+          "pnl_r": 1.05
+        },
+        {
+          "side": "long",
+          "entry_time": "2026-08-05 06:30:00+00:00",
+          "entry": 1871.517133,
+          "stop": 1869.271312,
+          "take": 1875.55961,
+          "exit": 1869.084385,
+          "reason": "sl",
+          "pnl_usd": -17.68,
+          "pnl_r": -1.75
+        }
+      ],
+      "D_vwap_vol_session_rr25": [
+        {
+          "side": "long",
+          "entry_time": "2026-08-02 18:30:00+00:00",
+          "entry": 1870.98708,
+          "stop": 1868.741896,
+          "take": 1876.600041,
+          "exit": 1876.412381,
+          "reason": "tp",
+          "pnl_usd": 17.5,
+          "pnl_r": 1.75
+        }
+      ],
+      "E_ema_cross_session": [
+        {
+          "side": "short",
+          "entry_time": "2026-08-07 16:20:00+00:00",
+          "entry": 1914.968484,
+          "stop": 1919.216708,
+          "take": 1907.32168,
+          "exit": 1907.512412,
+          "reason": "tp",
+          "pnl_usd": 13.32,
+          "pnl_r": 1.394
+        },
+        {
+          "side": "long",
+          "entry_time": "2026-08-04 15:45:00+00:00",
+          "entry": 1874.747456,
+          "stop": 1870.149455,
+          "take": 1883.023858,
+          "exit": 1869.96244,
+          "reason": "sl",
+          "pnl_usd": -13.67,
+          "pnl_r": -1.367
+        }
+      ]
+    },
+    "SOLUSDT": {
+      "B_vwap_vol": [
+        {
+          "side": "short",
+          "entry_time": "2026-08-03 04:25:00+00:00",
+          "entry": 72.932706,
+          "stop": 73.034229,
+          "take": 72.749965,
+          "exit": 73.041532,
+          "reason": "sl",
+          "pnl_usd": -16.47,
+          "pnl_r": -1.647
+        }
+      ],
+      "D_vwap_vol_session_rr25": [],
+      "E_ema_cross_session": [
+        {
+          "side": "short",
+          "entry_time": "2026-08-02 15:50:00+00:00",
+          "entry": 73.022697,
+          "stop": 73.110324,
+          "take": 72.864968,
+          "exit": 73.117635,
+          "reason": "sl",
+          "pnl_usd": -17.5,
+          "pnl_r": -1.75
+        }
+      ]
+    }
+  }
+}
